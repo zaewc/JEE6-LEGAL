@@ -1,8 +1,5 @@
 # JEE6 Privacy Policy
 
-> This draft is based on code and public configuration in the repository. Actual deployment settings, host security and retention policies, and legal determinations cannot be verified from source code alone.
-
-
 SONG JAEWOOK (the "Operator") publishes this Privacy Policy to explain how personal information is handled while operating the Discord bot JEE6 ("JEE6").
 
 This policy describes how the JEE6 source code actually behaves. JEE6 is free and has no sign-up, payment, or advertising features.

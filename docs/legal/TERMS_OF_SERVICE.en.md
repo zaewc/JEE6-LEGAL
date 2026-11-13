@@ -1,8 +1,5 @@
 # JEE6 Terms of Service
 
-> This draft is based on code and public configuration in the repository. Actual production settings and legal determinations cannot be established from source code alone.
-
-
 - Effective date: December 20, 2026
 - Operator: SONG JAEWOOK
 - Contact: me@zaewc.site
