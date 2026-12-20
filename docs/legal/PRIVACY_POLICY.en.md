@@ -271,7 +271,7 @@ You can exercise the following rights at any time:
 
 ## 10. How to request deletion
 
-1. Contact the address in Section 12. [OWNER TO CONFIRM: channel for deletion requests (email, support server, etc.)]
+1. Send deletion requests to the email address in Section 12 (me@zaewc.site).
 2. Please include:
    - Your Discord username and Discord ID
    - What to delete (everything, or specific items such as mini-game data, timeout records, natural-language records, Flooding link, or filter training data)
@@ -306,7 +306,7 @@ The following will be filled in after the Operator confirms them:
 | Operator | SONG JAEWOOK |
 | Privacy officer | [OWNER TO CONFIRM: privacy officer] |
 | Contact | me@zaewc.site |
-| Other contact channels | [OWNER TO CONFIRM: Discord support server, etc.] |
+| Other contact channels | None. Send all inquiries to me@zaewc.site. |
 
 If you need help with a privacy violation, you can also contact these Korean agencies:
 
