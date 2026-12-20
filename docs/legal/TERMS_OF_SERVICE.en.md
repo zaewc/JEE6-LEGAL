@@ -3,9 +3,9 @@
 > This document is a draft. Items marked `[OWNER TO CONFIRM]` are not final yet; this document will be updated once they are confirmed.
 
 
-- Effective date: [OWNER TO CONFIRM: effective date]
-- Operator: [OWNER TO CONFIRM: operator name]
-- Contact: [OWNER TO CONFIRM: contact email]
+- Effective date: December 20, 2026
+- Operator: SONG JAEWOOK
+- Contact: me@zaewc.site
 
 ---
 
@@ -26,7 +26,7 @@
 In these Terms:
 
 1. **Service** means the Discord bot JEE6 and all related programs the operator runs to provide its features.
-2. **Operator** means [OWNER TO CONFIRM: operator name], who develops and runs the Service.
+2. **Operator** means SONG JAEWOOK, who develops and runs the Service.
 3. **User** means anyone described in Article 1(4).
 4. **Server admin** means a user who holds Discord permissions that allow use of JEE6's management features in a Discord server, such as Manage Channels, Timeout Members or Administrator.
 5. **Command** means a message starting with `!` that asks JEE6 to do something (for example, `!급식`).
@@ -125,7 +125,7 @@ Users must not:
 3. **Slow mode**: In channels registered by a server admin, JEE6 automatically applies a long slow mode during class hours according to the school timetable and lifts it during breaks.
 4. **Natural-language mode**: In channels where a server admin has turned it on, the AI reads ordinary messages and, where needed, runs a feature or replies. Messages in these channels are recorded and may be used as training data. The Privacy Policy explains what is recorded and for how long.
 5. **Automated decisions can be wrong.** The profanity filter may flag normal messages or miss profanity, and the AI may misunderstand sentences.
-6. If you think an automated decision was wrong or unfair, contact [OWNER TO CONFIRM: contact email] with the server, channel, approximate time and content. The operator will look into it, take any needed action and let you know the outcome. Please raise objections to actions within a server (such as timeouts) with that server's admins first.
+6. If you think an automated decision was wrong or unfair, contact me@zaewc.site with the server, channel, approximate time and content. The operator will look into it, take any needed action and let you know the outcome. Please raise objections to actions within a server (such as timeouts) with that server's admins first.
 
 ## Article 9 (Restrictions on Use)
 
@@ -177,8 +177,8 @@ Users must not:
 ## Article 14 (Contact and Dispute Resolution)
 
 1. Send questions and objections about using the Service, wrong automated decisions, restrictions on use, or these Terms to:
-   - Operator: [OWNER TO CONFIRM: operator name]
-   - Email: [OWNER TO CONFIRM: contact email]
+   - Operator: SONG JAEWOOK
+   - Email: me@zaewc.site
 2. The operator will review and respond to inquiries as soon as possible.
 3. Inquiries about personal information and the exercise of related rights follow the procedure in the [Privacy Policy](./PRIVACY_POLICY.en.md).
 4. If a dispute arises in connection with the Service, the operator and the user will first try to resolve it through discussion.
@@ -186,4 +186,4 @@ Users must not:
 
 ## Article 15 (Effective Date)
 
-These Terms take effect on [OWNER TO CONFIRM: effective date].
+These Terms take effect on December 20, 2026.

@@ -3,7 +3,7 @@
 > This document is a draft. Items marked `[OWNER TO CONFIRM]` are not final yet; this document will be updated once they are confirmed.
 
 
-[OWNER TO CONFIRM: operator name] (the "Operator") publishes this Privacy Policy to explain how personal information is handled while operating the Discord bot JEE6 ("JEE6").
+SONG JAEWOOK (the "Operator") publishes this Privacy Policy to explain how personal information is handled while operating the Discord bot JEE6 ("JEE6").
 
 This policy describes how the JEE6 source code actually behaves. JEE6 is free and has no sign-up, payment, or advertising features.
 
@@ -303,9 +303,9 @@ The following will be filled in after the Operator confirms them:
 
 | Item | Details |
 |---|---|
-| Operator | [OWNER TO CONFIRM: operator name] |
+| Operator | SONG JAEWOOK |
 | Privacy officer | [OWNER TO CONFIRM: privacy officer] |
-| Contact | [OWNER TO CONFIRM: contact email] |
+| Contact | me@zaewc.site |
 | Other contact channels | [OWNER TO CONFIRM: Discord support server, etc.] |
 
 If you need help with a privacy violation, you can also contact these Korean agencies:
@@ -322,4 +322,4 @@ If you need help with a privacy violation, you can also contact these Korean age
 
 ## 14. Effective date
 
-This Privacy Policy takes effect on [OWNER TO CONFIRM: effective date].
+This Privacy Policy takes effect on December 20, 2026.
