@@ -1,6 +1,6 @@
 # JEE6 Privacy Policy
 
-> This document is a draft. Items marked `[OWNER TO CONFIRM]` are not final yet; this document will be updated once they are confirmed.
+> This draft is based on code and public configuration in the repository. Actual deployment settings, host security and retention policies, and legal determinations cannot be verified from source code alone.
 
 
 SONG JAEWOOK (the "Operator") publishes this Privacy Policy to explain how personal information is handled while operating the Discord bot JEE6 ("JEE6").
@@ -11,8 +11,8 @@ This policy describes how the JEE6 source code actually behaves. JEE6 is free an
 
 - JEE6 receives messages and server information from Discord to run commands. Most of it is handled only in memory while it is being processed and is not stored.
 - The following is stored: mini-game balances, punishment (timeout) records, Flooding account link data, **the original text of messages in channels where natural-language mode is on**, **the original text of messages the Operator marks for profanity-filter training**, channel settings, and server logs.
-- The profanity filter and the natural-language (AI) features do not use outside AI services. Messages are processed by models that run on servers the Operator manages. [OWNER TO CONFIRM: where the AI models run]
-- Stored information has no automatic deletion deadline. It is deleted when you ask for deletion or when the related feature is shut down.
+- The profanity model runs in the filter service deployed for JEE6. The default deployment connects the language model to a vLLM service on the same host, but the repository cannot establish whether the production endpoint has been changed.
+- Stored information has no automatic deletion deadline. A deletion request or feature shutdown does not automatically delete it; the Operator must delete it separately.
 - Information is never sold or provided for advertising.
 
 ## Before you start: what Discord processes and what JEE6 processes
@@ -40,7 +40,7 @@ The Operator processes personal information only for these purposes:
 5. **Outside service integrations**: linking a Flooding (GSM student service) account or looking up Riot Games game data when you ask.
 6. **Operations and troubleshooting**: finding the cause of failures and keeping the service stable.
 
-JEE6 has no separate consent step. [OWNER TO CONFIRM: whether to state the legal basis for processing (consent, legitimate interest, etc.) and what it is]
+The code does not designate or record a specific legal basis for each processing activity. The Operator processes information only as necessary for the stated purposes and on a basis permitted by applicable law. The specific legal basis cannot be determined from this repository alone.
 
 ## 2. Personal information processed, by feature
 
@@ -72,7 +72,7 @@ Commands are processed not only in server channels but **also in DMs with JEE6.*
 
 ### 2-3. Natural-language mode and `!질문` (ask) (only in channels a server admin turns on)
 
-[OWNER TO CONFIRM: whether the natural-language/AI features are running. If not, change this section to "not currently offered".]
+Natural-language features are implemented in the code and can be enabled or disabled through deployment and channel settings. They are disabled in the example configuration; the repository cannot establish their current production status.
 
 In channels where a server admin with Manage Channels permission has turned on natural-language mode with `!lang`, processing works as follows.
 
@@ -84,7 +84,7 @@ In channels where a server admin with Manage Channels permission has turned on n
 | Messages sent again within 15 seconds | Recorded as a retry when the first message got no response. | Stored |
 | Discord ID of the person who pressed ❌ on a bot answer, and the original question text | Recorded as a wrong answer. The person who asked and the person who pressed ❌ may be different. | Stored |
 
-- Of the records above, **the text of ordinary chat messages** (including everyday chat the AI did not answer, and messages containing the self-harm or suicide expressions described below) **may be exported as training data to improve the AI.** Exports contain only the message text and the matching response, not Discord IDs. The Operator may read the original text directly to label correct answers. Command messages starting with `!`, retry records, and ❌ wrong-answer reports are not exported as training data. [OWNER TO CONFIRM: whether it is actually used for training, and where exported data is kept]
+- Of the records above, **the text of ordinary chat messages** (including everyday chat the AI did not answer, and messages containing the self-harm or suicide expressions described below) **can be exported to a JSONL training file.** The export code includes message text and responses but excludes Discord IDs. Messages starting with `!`, retry records, and ❌ wrong-answer reports are excluded. The repository cannot establish whether an export or training run has actually occurred, or where any generated file is kept and for how long.
 - Messages containing **expressions related to self-harm or suicide** are stored with the author's ID like any other message and may be exported as training data, and an automatic reply is posted in the channel according to fixed rules. Because such content may be sensitive health information, we recommend not writing it in natural-language mode channels. If you need help, in Korea you can call the suicide prevention hotline **109** (24 hours).
 - In natural-language mode channels, commands are also stored as typed (though not exported as training data), so **do not enter commands containing sensitive information such as passwords in these channels.**
 - If you ask for something like "wake-up music" in natural language and you have linked a Flooding account, JEE6 may query the Flooding service with your link data (see 2-6).
@@ -106,7 +106,7 @@ Only server admins with the Timeout Members permission can use these.
 
 ### 2-5. Mini-games (virtual currency)
 
-These are virtual-currency games; the currency cannot be exchanged for cash or real goods. [OWNER TO CONFIRM: whether the mini-game features are running]
+The code implements virtual-currency games; the currency cannot be exchanged for cash or real goods. The example configuration disables mini-games, and actual availability depends on deployment settings.
 
 | Information | Stored? |
 |---|---|
@@ -118,7 +118,7 @@ Ranking commands publicly post the Discord usernames and balances of top users i
 
 ### 2-6. Flooding account link (when the feature is enabled)
 
-[OWNER TO CONFIRM: whether the Flooding link feature is running, and who operates the Flooding service]
+The Flooding integration is available only when an external API endpoint is configured. The repository does not establish the production setting or identify the operator of the Flooding service.
 
 | Information | How it is processed | Stored? |
 |---|---|---|
@@ -134,7 +134,7 @@ Ranking commands publicly post the Discord usernames and balances of top users i
 
 Only people with the Discord Administrator permission in the server can use these.
 
-- JEE6 contains a GSM student roster (name, gender, grade, class, number). This roster **includes students who do not use JEE6.** [OWNER TO CONFIRM: source of the roster and basis for using it]
+- JEE6's program files include a GSM student roster with names, gender, grade, class, and number, and may include students who do not use JEE6. The code uses it to match nicknames and assign roles. The roster's source and legal basis for its use are not recorded in the repository.
 - When an admin runs the command, JEE6 matches server members' display names against the roster. On a match, it changes the nickname to the "grade-class-number name" format and assigns grade, class, and gender (male/female student) roles. The result message may post the names of students who share a name and the display names of members it could not process.
 - `!졸업` (graduation) changes the nicknames of members with the graduate role to a cohort format.
 - The roster is part of the JEE6 program files and is not stored in the database. Changed nicknames and roles are visible in the Discord server and kept by Discord.
@@ -178,12 +178,12 @@ JEE6 does not collect your email (it is only passed along for Flooding login and
 - **Entered by you**: Riot IDs, Flooding email and password, punishment reasons, and other values typed into commands
 - **Actions by server admins and the Operator**: timeout commands, marking messages for filter training, channel settings
 - **Responses from outside services**: information Riot Games and the Flooding service return when you make a request
-- **Material added by the Operator**: the student roster [OWNER TO CONFIRM: how the roster was obtained]
+- **Material added to the program files**: the student roster. Its source and legal basis for use are not recorded in the repository.
 - **Generated automatically**: server logs
 
 ## 4. Processing and retention periods
 
-The JEE6 code has no feature that automatically deletes stored information after a set period. Information marked below as "until deletion is requested or the feature is shut down" is kept until you request deletion or the Operator shuts the feature down. It is not deleted automatically when JEE6 is removed from a Discord server or when you leave a server.
+The JEE6 code has no feature that automatically deletes stored information after a set period or when a feature is shut down. Unless a specific period is listed below, information may remain until the Operator deletes it manually. It is not deleted automatically when JEE6 is removed from a Discord server or when you leave a server.
 
 | Information | Retention period |
 |---|---|
@@ -192,25 +192,25 @@ The JEE6 code has no feature that automatically deletes stored information after
 | Text of messages judged to be profanity (in memory) | Up to about 1,000 items, until the program restarts |
 | Original text of messages marked for filter training, and the trained filter model | Until deletion is requested or the feature is shut down. The accumulated data is reused in each later training run. |
 | Natural-language mode records (original message text, author ID, and so on) | Until deletion is requested or the feature is shut down. Kept even after natural-language mode is turned off |
-| Natural-language message text exported for training | [OWNER TO CONFIRM: whether it is exported and how long it is kept] |
+| Natural-language message files exported for training | The export code does not set an expiry or automatically delete output files. The repository cannot establish whether a file has been created or how long any file is retained; generated files must be deleted separately. |
 | Timeout records and punishment history | Until deletion is requested or the feature is shut down |
 | Mini-game balances and last play times | Until deletion is requested or the feature is shut down |
 | Flooding login tokens | Until `!플러딩.로그아웃` (logout) |
 | Flooding link record (Discord ID, Flooding account ID, link time) | Kept after logout, until deletion is requested or the feature is shut down |
 | Flooding profile and music list (in memory) | About 5–10 minutes. Expired copies may stay in memory until the program restarts |
-| Student roster | Until removed from the program files [OWNER TO CONFIRM: retention period] |
+| Student roster | Until removed from the program files and deployment images that contain it. No automatic deletion is implemented. |
 | Riot lookup cache | About 10 minutes (about 1 minute with no result). A disk copy may remain for up to about an hour or more, and a memory copy until the program restarts |
 | Channel settings | Until deletion is requested or the feature is shut down |
-| Server logs | No retention limit is set; logs are erased when the server program is redeployed. [OWNER TO CONFIRM: log retention period and automatic cleanup settings] |
-| Backup copies | The JEE6 code has no backup feature. [OWNER TO CONFIRM: whether separate backups exist and how long they are kept] |
+| Server logs | The application repository does not set a log retention or cleanup period. Host container-log policy and actual deletion dates cannot be verified from the repository. If deployment fails, some recent logs may appear in GitHub Actions job logs. |
+| Backup copies | No automatic backup code is present in the repository. Whether the host or an external service makes separate backups, and their retention period, cannot be verified. |
 
 ## 5. Deletion procedure and method
 
 - **Reasons for deletion**: you request deletion; the related feature is shut down or JEE6 stops operating; Discord asks; or the law requires it
 - **Procedure**: the Operator checks the request and the requester, then finds and deletes the records directly. There is currently no automatic deletion, so the Operator does this by hand.
-- **Method**: the records are deleted from the database, stored files, and caches. [OWNER TO CONFIRM: how deletion is made unrecoverable]
-- **Filter training data**: training messages are stored without author information, so when you ask for deletion you need to tell us the message content or roughly when it was sent so it can be found. The effect of one message cannot be removed from an already-trained model on its own; the message must be deleted and the model retrained. [OWNER TO CONFIRM: whether and when the model is retrained after deletion]
-- **Logs**: there is no feature to delete only the lines about a particular user. [OWNER TO CONFIRM: how log deletion requests are handled]
+- **Method**: the application has no automated purge or feature that guarantees unrecoverable deletion. Manually deleting database records, files, or caches does not establish whether separate host backups or log copies have also been removed.
+- **Filter training data**: training messages are stored without author information, so when you ask for deletion you need to tell us the message content or roughly when it was sent so it can be found. The application cannot automatically remove one message's influence from an already-trained model. Retraining from the remaining data is not automatically triggered by a deletion request.
+- **Logs**: there is no feature to delete only the lines about a particular user. Requests sent by email are reviewed by the Operator; the code has no separate processing deadline or bulk deletion feature for log copies.
 - Messages JEE6 posted on Discord, nicknames and roles it changed, and audit log entries are kept by Discord, so they must be deleted on Discord directly or through the server admin.
 
 ## 6. Provision to third parties
@@ -220,15 +220,15 @@ The Operator does not sell personal information, provide it in exchange for paym
 | Recipient | Information passed | Reason |
 |---|---|---|
 | Riot Games | The Riot ID you entered and the account identifier (PUUID) looked up from it | To run the game stats lookup you asked for |
-| Flooding service [OWNER TO CONFIRM: operator of the service] | Email and password at login, login tokens for lookups, video URL for music requests | To run the account link and lookups you asked for |
+| External Flooding API | When configured: email and password at login, login tokens for lookups, video URL for music requests | To run the account link and lookups you asked for. The service operator is not identified in the repository. |
 | Discord | Result messages JEE6 posts in channels and DMs (rankings, punishment notices, Flooding profiles, game stats, and so on), nickname and role changes | To show the results of features |
 | Authorities requesting it under the law | The information requested | To meet legal obligations |
 
 ## 7. Outsourcing of processing
 
-- **Server hosting**: [OWNER TO CONFIRM: hosting provider and the work outsourced to it; if the Operator owns the hardware, "no outsourcing"]
-- **Code hosting and deployment automation (GitHub)**: if a deployment fails, part of the recent server logs may be included in the deployment record for diagnosis. These logs may contain the information listed in 2-10. [OWNER TO CONFIRM: whether this behaviour will be kept. If it is stopped, delete this paragraph.]
-- **AI processing**: profanity detection and natural-language processing are not outsourced to outside AI services; they run on servers the Operator manages. JEE6 contacts an outside model repository to download AI model files, but no user data is sent. [OWNER TO CONFIRM: whether the language model runs on an outside cloud]
+- **Server hosting**: the repository configures deployment with Docker Compose but does not identify the provider, owner, or location of the production host. Hosting processors and outsourced work cannot be established from this code.
+- **Code hosting and deployment automation (GitHub)**: if the bot container is not running during deployment, the workflow prints up to 80 recent bot log lines to the GitHub Actions job log. Depending on the error context, those lines may contain personal information. GitHub's log-retention settings apply.
+- **AI processing**: profanity detection runs in the deployed filter service. The default Compose configuration connects the language model to vLLM on the same host, but the endpoint is configurable. The repository cannot establish the production endpoint or whether an external cloud is used. Model files are downloaded from an external model repository.
 
 ## 8. International transfers
 
@@ -238,14 +238,14 @@ The Operator does not sell personal information, provide it in exchange for paym
 
 | Item | Details |
 |---|---|
-| Recipient | Riot Games, Inc. (a U.S. company) [OWNER TO CONFIRM: Riot Games privacy contact] |
-| Information transferred | The Riot ID you entered (game name#tag) and the account identifier (PUUID) |
+| Recipient | Riot Games, Inc. For inquiries about Riot Games' independent processing, use Riot Games' own privacy information. The JEE6 code does not provide a separate Riot contact. |
+| Information transferred | The Riot ID you entered (game name#tag). Riot Games returns the PUUID in its response. |
 | Country, timing, and method | Sent to Riot Games' Asia and Korea regional servers over encrypted internet connections (HTTPS) each time a lookup command runs. The actual storage location follows Riot Games' policy. |
 | Purpose and retention | Looking up game data. Retention follows Riot Games' policy. |
 | How to refuse, and the effect | If you do not use the `!롤` or `!발로` commands, nothing is transferred. The only effect is that you cannot use game stats lookup. |
 
-- **GitHub (United States)**: part of the logs may be included in deployment records as described in Section 7. [OWNER TO CONFIRM: whether this will be kept]
-- **Location of JEE6's servers**: [OWNER TO CONFIRM: country where the servers are and the hosting type. If they are outside Korea, add the transfer details here.]
+- **GitHub**: deployment logs described in Section 7 may be transferred to GitHub Actions. The repository does not specify the processing region; GitHub's operating policies apply.
+- **Location of JEE6's servers**: the country and hosting type of the production server are not specified in the repository. The Operator must verify the deployment environment and comply with applicable international-transfer requirements.
 - AI model downloads and the anonymous usage statistics of the AI software contain no user information.
 
 ## 9. Your rights and how to exercise them
@@ -256,7 +256,7 @@ You can exercise the following rights at any time:
 - The right to ask for incorrect information to be **corrected** or **deleted**
 - The right to ask for processing to be **suspended**
 
-**How to exercise them**: send a request to the contact in Section 12. To confirm that you own the Discord account, we may ask for your Discord ID or ask you to contact us through Discord. [OWNER TO CONFIRM: identity verification method and response deadline]
+**How to exercise them**: send a request to the email address in Section 12. We may ask for your Discord ID or ask you to contact us through the relevant Discord account to verify ownership. The application has no automated identity-verification process or separate processing deadline; requests are handled within applicable legal deadlines.
 
 - A legal representative or an authorized person can also make a request. Documents showing the authorization may be needed.
 - If a request must be refused or limited under the law, we will tell you why, and you can object.
@@ -267,7 +267,7 @@ You can exercise the following rights at any time:
 - Avoid natural-language mode and profanity filter channels: this avoids processing and recording of your messages in those channels.
 - Server admins can turn natural-language mode off with `!lang`. Recording stops after that, but records already stored remain.
 
-**Children under 14**: JEE6 is not aimed at children under 14 and has no age check. If you learn that information about a child under 14 has been processed, the child's legal representative can ask for deletion. [OWNER TO CONFIRM: user age range and how this is handled]
+**Children**: JEE6 has no feature to verify or restrict a user's age. It is described as intended mainly for high-school students, but the code cannot determine the age of individual users. A legal representative may use the contact in Section 12 to make a request concerning a child under 14.
 
 ## 10. How to request deletion
 
@@ -276,7 +276,7 @@ You can exercise the following rights at any time:
    - Your Discord username and Discord ID
    - What to delete (everything, or specific items such as mini-game data, timeout records, natural-language records, Flooding link, or filter training data)
    - For filter training data, the message content or roughly when it was sent (because it is stored without author information)
-3. After confirming your identity, the Operator deletes the records and tells you the result. [OWNER TO CONFIRM: response deadline]
+3. After any necessary identity check, the Operator reviews the request and tells you the result. The application has no automated process or separate response deadline; requests are handled within applicable legal deadlines.
 
 Server admins can use the same method to request deletion of server-level information (channel settings, records of users in the server, and so on).
 
@@ -286,25 +286,22 @@ Messages, nicknames, roles, and audit log entries that remain on Discord cannot 
 
 The measures actually in place now are:
 
-- **No outside AI services**: message content is not sent to outside AI services; it is processed by models that run on servers the Operator manages. [OWNER TO CONFIRM: where the AI models run]
+- **Default AI deployment**: the default Compose configuration connects the language model to vLLM on the same host and runs the profanity model in the filter service. The endpoint can be changed, so the repository alone cannot guarantee whether an external AI service is used in production.
 - **Minimal data passed on**: the language model and profanity-detection model receive only message text, not names or IDs. Filter training data does not store author information.
 - **Passwords not kept**: Flooding login passwords are not stored in the link records in JEE6's database, and JEE6 tries to delete login command messages entered in server channels (see 2-3 for the natural-language mode exception).
 - **Limited permissions**: timeouts require the Timeout Members permission; channel cleanup, slow mode, and natural-language mode settings require Manage Channels; grade/class role management requires Administrator. Only the Operator account can change profanity filter settings and mark training data.
 - **Credentials kept separate**: the bot token and outside service keys are not in the source code; they are kept in separate settings on the server.
 
-The following will be filled in after the Operator confirms them:
-
-- [OWNER TO CONFIRM: who can access the servers and how access is controlled]
-- [OWNER TO CONFIRM: whether stored data is encrypted]
-- [OWNER TO CONFIRM: firewall or other measures blocking outside access to the servers]
-- [OWNER TO CONFIRM: how backups and logs are managed]
+- The application does not configure database-field encryption at rest or automatic deletion. Disk encryption, server access permissions, firewall rules, and host backups are managed outside the application and cannot be verified from this repository.
+- Database passwords and external-service credentials are read from runtime settings. The repository does not establish how those settings are access-controlled or encrypted on the host.
+- If deployment fails, some bot logs may be included in GitHub Actions job logs. Host log rotation and retention periods are not defined in this repository.
 
 ## 12. Contact and privacy officer
 
 | Item | Details |
 |---|---|
 | Operator | SONG JAEWOOK |
-| Privacy officer | [OWNER TO CONFIRM: privacy officer] |
+| Privacy officer | No separate appointment is recorded in the repository. Send privacy inquiries to the Operator, SONG JAEWOOK, at me@zaewc.site. |
 | Contact | me@zaewc.site |
 | Other contact channels | None. Send all inquiries to me@zaewc.site. |
 
@@ -317,8 +314,8 @@ If you need help with a privacy violation, you can also contact these Korean age
 ## 13. Changes to this Privacy Policy
 
 - This policy is updated whenever JEE6's features or data handling change.
-- Changes will be announced before they take effect through [OWNER TO CONFIRM: notice method (e.g., support server announcement, the published page)]. [OWNER TO CONFIRM: advance notice period]
-- Previous versions and change details will remain available at [OWNER TO CONFIRM: where previous versions are published].
+- Changes and their effective dates will be published on this public page. The repository does not define a separate automated notification channel or a statutory notice period; advance notice follows applicable law and the Terms of Service.
+- Previous versions and change details are available in the [GitHub repository history](https://github.com/zaewc/JEE6-LEGAL/commits/main/docs/legal/PRIVACY_POLICY.en.md).
 
 ## 14. Effective date
 

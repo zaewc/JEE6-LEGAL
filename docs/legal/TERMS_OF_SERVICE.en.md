@@ -1,6 +1,6 @@
 # JEE6 Terms of Service
 
-> This document is a draft. Items marked `[OWNER TO CONFIRM]` are not final yet; this document will be updated once they are confirmed.
+> This draft is based on code and public configuration in the repository. Actual production settings and legal determinations cannot be established from source code alone.
 
 
 - Effective date: December 20, 2026
@@ -12,7 +12,7 @@
 ## Article 1 (Purpose and Scope)
 
 1. These Terms set out the rights, obligations and responsibilities of the operator and users when using the Discord bot **JEE6** (the "Service").
-2. The Service is a **free** bot built to help students of Gwangju Software Meister High School (GSM) with school life and with running their Discord servers. There is no sign-up, no paid feature and no payment. Whether this is an official school service: [OWNER TO CONFIRM: whether this is an official school service]
+2. The Service is a **free** bot built to help students of Gwangju Software Meister High School (GSM) with school life and with running their Discord servers. There is no sign-up, no paid feature and no payment. The repository does not show that the school operates or officially approves the Service; these Terms do not represent it as an official school service.
 3. The Service is offered through a public invite link, so anyone, not only GSM students, can add JEE6 to their own Discord server. Some features, however, are built around GSM, such as meals, school dismissal times, the slow-mode timetable and the features based on the student roster.
 4. These Terms apply to:
    - anyone who uses JEE6's commands or features in a Discord server where JEE6 has been added, or in direct messages (DMs) with JEE6;
@@ -35,7 +35,7 @@ In these Terms:
 
 ## Article 3 (Service Description)
 
-1. The Service provides the features below. Some features may not be available depending on the production setup and server settings. Features currently in operation: [OWNER TO CONFIRM: list of features enabled in production]
+1. The repository implements the features below. Actual availability depends on deployment and server settings, and the repository alone cannot establish which features are currently running in production.
 
    | Category | Main features |
    |---|---|
@@ -47,13 +47,13 @@ In these Terms:
    | Server management | Timeouts and their release (judge/release), channel cleaning and periodic cleaning, slow mode during class hours, nickname and role organization based on the student roster (roles/promotion/graduation) |
    | Automated message management | Detecting profanity and slurs and marking them with a reaction (profanity filter) |
    | AI features | In channels with natural-language mode on, understanding everyday sentences to run features or reply; asking the AI questions with the `!질문` command |
-   | External service integration | Linking an account on the school service "Flooding", viewing your profile, viewing and requesting wake-up music [OWNER TO CONFIRM: whether offered, and relationship with the Flooding service] |
+   | External service integration | When configured, linking an account on the external "Flooding" service, viewing your profile, viewing and requesting wake-up music. The repository does not identify Flooding's operator or its relationship with the JEE6 operator. |
 
 2. Commands may be processed not only in server channels but also in direct messages (DMs) with JEE6. Features that need server information may not work properly in DMs.
 3. Meal, school schedule, water temperature, game record and music information is public information that the Service receives from outside organizations and companies and displays. The operator does not create or manage that information.
 4. The game information features use the Riot Games API. **JEE6 isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties.** Riot Games and all associated properties are trademarks or registered trademarks of Riot Games, Inc.
 5. The names and trademarks of external services such as Spotify and NEIS belong to their owners. JEE6 is not affiliated with or endorsed by them.
-6. **Donations**: The `!정보` command's information message includes a link where you can support the creator. Donations are entirely voluntary, and every user gets the same features whether or not they donate. Donations do not come with any reward or benefit. Who receives donations and on what terms (cancellation, return, etc.): [OWNER TO CONFIRM: donation recipient, donation platform, donation terms]
+6. **Support link**: The `!정보` command displays a link to an external support page. Support is not a condition for using any feature. The recipient, payment processing, and cancellation or refund terms are governed by that page and its provider; the repository does not establish those details.
 
 ## Article 4 (Conditions of Use)
 
@@ -74,7 +74,7 @@ In these Terms:
    - respect other people's rights and personal information.
 3. **Do not enter sensitive information such as passwords, contact details or resident registration numbers in channels with natural-language mode on, or in the `!질문` command.** Messages in natural-language mode channels are recorded and may be used as training data to improve the features (see the Privacy Policy).
 4. **AI-generated answers can be wrong.** Do not make important decisions based only on AI answers. The Service does not provide counseling or crisis support. If you feel like hurting yourself or are in an emergency, contact professional services right away, such as the suicide prevention hotline 109, police 112 or 119 (Korea).
-5. If the Flooding integration is offered, use the login command **only in a direct message (DM) with JEE6.** If you type it in a server channel, the message may not be deleted and may be visible to others. You can unlink your account with `!플러딩.로그아웃`. [OWNER TO CONFIRM: whether offered]
+5. If the Flooding integration is enabled in the deployment settings, use the login command **only in a direct message (DM) with JEE6.** If you type it in a server channel, the message may not be deleted and may be visible to others. You can unlink your account with `!플러딩.로그아웃`. Actual availability depends on deployment settings.
 
 ## Article 6 (Prohibited Conduct)
 
@@ -93,7 +93,7 @@ Users must not:
 
 ## Article 7 (Server Admin Rights and Responsibilities)
 
-1. Server admins may add JEE6 to or remove it from their server and may use its management features. JEE6 requests Administrator permission when invited. Before granting it, server admins should check what JEE6 can do on the server. [OWNER TO CONFIRM: whether the requested invite permission will be kept]
+1. Server admins may add JEE6 to or remove it from their server and may use its management features. The invite link currently in the repository requests Discord's **Administrator** permission. Before granting it, server admins should check what JEE6 can do on the server.
 2. The Discord permission required for each management feature, and its effect, are as follows.
 
    | Feature | Required Discord permission | Effect |
@@ -144,14 +144,14 @@ Users must not:
    - system maintenance, replacement, failure or network outages;
    - outages or policy changes at Discord or at external information providers (meals, school schedules, game information, music information, etc.); or
    - other causes beyond the operator's reasonable control.
-3. Where possible, the operator will announce feature changes with a significant impact on users, or the end of the Service, in advance at [OWNER TO CONFIRM: announcement location (e.g. support server announcement channel, repository)].
+3. Where possible, the operator will announce feature changes with a significant impact on users, or the end of the Service, on the [JEE6 public documents page](https://zaewc.github.io/JEE6-LEGAL/). The repository does not define a separate announcement channel or automated notification feature.
 4. **If the Service ends, the operator will promptly destroy the data held by the Service in accordance with the Privacy Policy.** Virtual points also disappear when the Service ends.
 
 ## Article 11 (Intellectual Property)
 
 1. Rights in the Service, such as JEE6's name, logo and the design of the messages the bot creates and sends, belong to the operator. Rights in information received from outside sources and displayed (meal photos, game records, track information, etc.) belong to their original owners.
 2. Users keep the rights to the messages they write. Users allow the operator to process their messages to the extent necessary to provide the Service's features (for example, reading a message to run a command or make a decision). How messages are processed and stored is governed by the Privacy Policy.
-3. **These Terms govern use of the Service and are separate from the source code license.** The terms for using, copying and modifying JEE6's source code are governed by the license that applies to that source code. Source code license: [OWNER TO CONFIRM: source code license]
+3. **These Terms govern use of the Service and are separate from the source code license.** No separate license file or license grant is present in the JEE6 source repository. These Terms do not grant rights to use, copy or modify the source code.
 
 ## Article 12 (Scope and Limitation of Liability)
 
@@ -170,8 +170,8 @@ Users must not:
 ## Article 13 (Changes to These Terms and Notice)
 
 1. The operator may change these Terms when the Service, applicable laws or Discord's policies change.
-2. When these Terms change, the operator will announce the changes and their effective date at [OWNER TO CONFIRM: announcement location] at least 7 days before they take effect. Changes unfavorable to users will be announced at least 30 days in advance.
-3. Previous versions of these Terms are available at [OWNER TO CONFIRM: location of previous versions (e.g. repository change history)].
+2. When these Terms change, the operator will announce the changes and their effective date on this page and in the [repository history](https://github.com/zaewc/JEE6-LEGAL/commits/main/docs/legal/TERMS_OF_SERVICE.en.md) at least 7 days before they take effect. Changes unfavorable to users will be announced at least 30 days in advance.
+3. Previous versions and change details are available in the [repository history](https://github.com/zaewc/JEE6-LEGAL/commits/main/docs/legal/TERMS_OF_SERVICE.en.md).
 4. If you do not agree to the changed Terms, you may stop using the Service, and server admins may remove JEE6 from their server. You may request deletion of data accumulated before the change as described in the Privacy Policy.
 
 ## Article 14 (Contact and Dispute Resolution)
