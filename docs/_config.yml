@@ -1,0 +1,11 @@
+title: JEE6 Legal
+description: JEE6 Discord 봇 이용약관 및 개인정보 처리방침 / Terms of Service and Privacy Policy
+lang: ko
+theme: jekyll-theme-primer
+plugins:
+  - jekyll-relative-links
+  - jekyll-optional-front-matter
+  - jekyll-titles-from-headings
+relative_links:
+  enabled: true
+  collections: false
